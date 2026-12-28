@@ -4,7 +4,7 @@
   "description": "Install Agent Skills from the K7s Arsenal repository",
   "type": "module",
   "bin": {
-    "k7s-arsenal": "bin/cli.mjs"
+    "k7s-arsenal": "skills/bin/cli.mjs"
   },
   "engines": {
     "node": ">=18"

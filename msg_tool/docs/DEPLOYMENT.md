@@ -45,6 +45,9 @@ Expected outputs:
 - `dist/cli.js`: local CLI.
 - `codex-plugin/msg-tool/server.js`: bundled Codex plugin server.
 - `claude-plugin/msg-tool/server.js`: bundled Claude Code plugin server.
+- `skills/decision-handoff/SKILL.md` inside each plugin directory.
+
+Edit the [shared skill](../../skills/decision-handoff/SKILL.md) in the repository. Run `npm run bundle:plugins` from `msg_tool/` after cloning or changing the skill. The build copies the file into both plugins. You can then copy either complete plugin directory on its own, including its hidden files.
 
 ## Environment
 

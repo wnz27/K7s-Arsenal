@@ -30,17 +30,17 @@ npx --yes github:wnz27/K7s-Arsenal tech-write --force
 
 ### 方式二：手动复制
 
-本目录即完整的 Skill 包（`SKILL.md` + `references/`），复制到任意支持 Agent Skills 的客户端对应目录即可：
+在仓库根目录执行以下命令，将 `skills/tech-write/` 复制到客户端的 Skill 目录：
 
 ```bash
 # WorkBuddy（用户级，所有项目可用）
-cp -R tech-write ~/.workbuddy/skills/
+cp -R skills/tech-write ~/.workbuddy/skills/
 
 # Claude Code（用户级）
-cp -R tech-write ~/.claude/skills/
+cp -R skills/tech-write ~/.claude/skills/
 
 # 项目级（仅当前项目）
-cp -R tech-write /path/to/project/.agents/skills/
+cp -R skills/tech-write /path/to/project/.agents/skills/
 ```
 
 复制后重启客户端或刷新 Skill 列表。
@@ -84,7 +84,7 @@ cp -R tech-write /path/to/project/.agents/skills/
 ## 目录结构
 
 ```text
-tech-write/
+skills/tech-write/
 ├── SKILL.md                 # Skill 入口（路由表 + 触发描述）
 ├── references/
 │   ├── capabilities/        # 13 张能力卡（运行时按需加载）
@@ -107,7 +107,7 @@ tech-write/
 `bundle/` 是 cangjie-skill 的标准 Bundle，可用 cangjie 编译器重新编译（如切换 pack 模式，产出 7 个独立 Skill + 1 路由入口）：
 
 ```bash
-python3 cangjie.py compile --bundle tech-write/bundle --out dist/ --output pack
+python3 cangjie.py compile --bundle skills/tech-write/bundle --out dist/ --output pack
 ```
 
 `tests/` 下 78 条测试用例兼容 darwin-skill，可用于 Skill 的自动评测与进化。
@@ -118,4 +118,4 @@ python3 cangjie.py compile --bundle tech-write/bundle --out dist/ --output pack
 - 全部方法标注了原书出处与案例性质（亲历 / 转述 / 示例），个体经验（n=1）不构成承诺。
 - 原书内容版权归属原作者与出版方，本 Skill 为方法论提炼与重组，仅供个人学习使用。
 
-本仓库使用 [MIT License](../LICENSE)。
+本仓库使用 [MIT License](../../LICENSE)。

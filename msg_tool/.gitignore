@@ -3,3 +3,5 @@ dist/
 .state/
 .env
 *.log
+/codex-plugin/msg-tool/skills/decision-handoff/
+/claude-plugin/msg-tool/skills/decision-handoff/

@@ -10,6 +10,7 @@
   "scripts": {
     "build": "tsc -p tsconfig.json",
     "bundle:plugins": "node scripts/bundle-plugins.mjs",
+    "postbundle:plugins": "mkdir -p codex-plugin/msg-tool/skills claude-plugin/msg-tool/skills && cp -R ../skills/decision-handoff codex-plugin/msg-tool/skills/ && cp -R ../skills/decision-handoff claude-plugin/msg-tool/skills/",
     "dev:mcp": "tsx src/index.ts",
     "dev:callback": "tsx src/cli.ts callback",
     "test": "vitest run",

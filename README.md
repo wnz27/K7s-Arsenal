@@ -1,6 +1,6 @@
 # K7s Arsenal
 
-可通过 `npx` 安装的 Agent Skill 集合，也提供本地部署的 MCP 服务。每个可安装 Skill 在仓库根目录独占一个目录，无需克隆仓库或手动复制文件。
+可通过 `npx` 安装的 Agent Skill 集合，也提供本地部署的 MCP 服务。每个可安装 Skill 都位于仓库的 `skills/<名称>/` 目录下，无需克隆仓库或手动复制文件。
 
 ## 快速安装
 
@@ -53,9 +53,10 @@ npx --yes github:wnz27/K7s-Arsenal gamefx --force
 
 | Skill | 说明 |
 |---|---|
+| [`decision-handoff`](skills/decision-handoff/SKILL.md) | 任务需要用户决策时，通过 [Msg Tool](msg_tool/docs/DEPLOYMENT.md) MCP 提交选项并等待答复 |
 | `gamefx` | 34 个游戏动效、系统机制与性能可视化命令 |
-| [`k7-ablation`](k7-ablation/SKILL.md) | 用单机制消融实验精简 diff、PR 或指定范围，依据行为、失败场景与成本决定删留 |
-| [`tech-write`](tech-write/README.md) | 《技术写作手册》蒸馏的 13 张能力卡：动笔定位、成稿工作流、质量自评、排版、审稿脱敏、传播、翻译、写书工程等 |
+| [`k7-ablation`](skills/k7-ablation/SKILL.md) | 用单机制消融实验精简 diff、PR 或指定范围，依据行为、失败场景与成本决定删留 |
+| [`tech-write`](skills/tech-write/README.md) | 《技术写作手册》蒸馏的 13 张能力卡：动笔定位、成稿工作流、质量自评、排版、审稿脱敏、传播、翻译、写书工程等 |
 
 ## MCP
 
@@ -63,7 +64,7 @@ npx --yes github:wnz27/K7s-Arsenal gamefx --force
 
 ## K7 Ablation
 
-[`k7-ablation`](k7-ablation/SKILL.md) 用消融实验简化代码：每次移除、内联、合并或替换一个机制，对比用户行为、失败场景与实际成本，判断它应该删除、保留还是待验证。目标是减少需要理解和维护的概念，同时守住原任务的行为与契约。
+[`k7-ablation`](skills/k7-ablation/SKILL.md) 用消融实验简化代码：每次移除、内联、合并或替换一个机制，对比用户行为、失败场景与实际成本，判断它应该删除、保留还是待验证。目标是减少需要理解和维护的概念，同时守住原任务的行为与契约。
 
 ### 安装
 
@@ -187,36 +188,39 @@ GameFX 覆盖 [Game Development Cheat Sheet](https://gamedev-cheatsheet.com/) �
 
 ## 仓库组织与新增 Skill
 
-每个可安装 Skill 在根目录独占一个目录，目录名就是安装时使用的名称。目录中必须包含 `SKILL.md`，安装器会自动发现，无需修改 CLI。
+每个可安装 Skill 在 `skills/` 下独占一个目录，目录名就是安装时使用的名称。目录中必须包含 `SKILL.md`，安装器会自动发现，无需修改 CLI。
 
 ```text
 K7s-Arsenal/
-├── gamefx/
-│   ├── SKILL.md
-│   ├── references/
-│   │   ├── 3d-rendering/
-│   │   ├── game-feel/
-│   │   ├── systems/
-│   │   └── performance/
-│   └── commands/
-│       ├── gamefx-raycasting.md
-│       ├── gamefx-screen-shake.md
-│       └── ... 其余 32 个命令入口
-├── k7-ablation/
-│   └── SKILL.md
-├── tech-write/
-│   ├── SKILL.md
-│   ├── references/       # 13 张能力卡 + 索引/词典/速查
-│   ├── bundle/           # cangjie 蒸馏源码（可重编译）
-│   ├── tests/            # 78 条压力测试用例
-│   └── DIGEST.md         # 全书精华长文
-├── <future-skill>/
-│   ├── SKILL.md
-│   ├── references/       # 可选
-│   └── commands/         # 可选
+├── skills/
+│   ├── bin/cli.mjs
+│   ├── decision-handoff/
+│   │   └── SKILL.md
+│   ├── gamefx/
+│   │   ├── SKILL.md
+│   │   ├── references/
+│   │   │   ├── 3d-rendering/
+│   │   │   ├── game-feel/
+│   │   │   ├── systems/
+│   │   │   └── performance/
+│   │   └── commands/
+│   │       ├── gamefx-raycasting.md
+│   │       ├── gamefx-screen-shake.md
+│   │       └── ... 其余 32 个命令入口
+│   ├── k7-ablation/
+│   │   └── SKILL.md
+│   ├── tech-write/
+│   │   ├── SKILL.md
+│   │   ├── references/       # 13 张能力卡 + 索引/词典/速查
+│   │   ├── bundle/           # cangjie 蒸馏源码（可重编译）
+│   │   ├── tests/            # 78 条压力测试用例
+│   │   └── DIGEST.md         # 全书精华长文
+│   └── <future-skill>/
+│       ├── SKILL.md
+│       ├── references/       # 可选
+│       └── commands/         # 可选
 ├── mcps/
 │   └── k7_translater/    # 本地翻译 MCP
-├── bin/cli.mjs
 ├── package.json
 ├── docs/
 └── README.md
