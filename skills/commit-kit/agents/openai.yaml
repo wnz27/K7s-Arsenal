@@ -1,0 +1,4 @@
+interface:
+  display_name: "Commit Kit"
+  short_description: "初始化或升级 Commitizen、Husky 和 Commitlint"
+  default_prompt: "$commit-kit init"

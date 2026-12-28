@@ -70,9 +70,11 @@ async function installSkill(name, options) {
 
   await mkdir(targetSkillDir, { recursive: true });
   await copyFile(path.join(sourceDir, 'SKILL.md'), path.join(targetSkillDir, 'SKILL.md'));
-  const referencesDir = path.join(sourceDir, 'references');
-  if (await exists(referencesDir)) {
-    await cp(referencesDir, path.join(targetSkillDir, 'references'), { recursive: true });
+  for (const dir of ['references', 'agents', 'assets', 'scripts']) {
+    const source = path.join(sourceDir, dir);
+    if (await exists(source)) {
+      await cp(source, path.join(targetSkillDir, dir), { recursive: true });
+    }
   }
   for (const file of commandFiles) {
     await copyFile(path.join(commandsDir, file), path.join(targetRoot, file));

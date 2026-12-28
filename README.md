@@ -53,6 +53,7 @@ npx --yes github:wnz27/K7s-Arsenal gamefx --force
 
 | Skill | 说明 |
 |---|---|
+| [`commit-kit`](skills/commit-kit/SKILL.md) | 为 npm 项目配置交互式提交和提交信息校验，支持迁移旧版 commit-kit |
 | [`decision-handoff`](skills/decision-handoff/SKILL.md) | 任务需要用户决策时，通过 [Msg Tool](msg_tool/docs/DEPLOYMENT.md) MCP 提交选项并等待答复 |
 | `gamefx` | 34 个游戏动效、系统机制与性能可视化命令 |
 | [`k7-ablation`](skills/k7-ablation/SKILL.md) | 用单机制消融实验精简 diff、PR 或指定范围，依据行为、失败场景与成本决定删留 |
@@ -61,6 +62,30 @@ npx --yes github:wnz27/K7s-Arsenal gamefx --force
 ## MCP
 
 [`k7_translater`](mcps/k7_translater/README.md) 通过 stdio 提供本地文本翻译能力，供本机支持 MCP 的 Agent 使用。安装依赖和接入方式见链接中的说明。
+
+## Commit Kit
+
+[`commit-kit`](skills/commit-kit/SKILL.md) 用 Commitizen 引导填写提交信息，通过 Husky 的 `commit-msg` 钩子运行 Commitlint。也可迁移旧版 commit-kit 的默认 `ghooks` 和 `validate-commit-msg` 配置。
+
+### 安装与初始化
+
+在使用 npm 的 Git 仓库主工作树根目录安装 Skill：
+
+```bash
+npx --yes github:wnz27/K7s-Arsenal commit-kit
+```
+
+安装只复制 Skill 文件。刷新 Skill 列表后，告诉 Agent「使用 commit-kit 初始化当前仓库的提交规范」。也可以直接运行项目内的脚本：
+
+```bash
+node .agents/skills/commit-kit/scripts/commit-kit.cjs init
+```
+
+初始化会安装开发依赖、配置 `prepare` 脚本并启用 Husky。请检查 `package.json`、npm 锁文件、`commitlint.config.cjs`、`.husky/commit-msg` 和 `.gitignore` 的变更。脚本会按需补充 `node_modules/` 忽略规则，遇到冲突的提交规则、钩子或包管理器时会停止并说明原因。
+
+### 提交
+
+确认变更并手动暂存后，运行 `npx cz`。普通提交标题格式为 `type(scope): 描述`，可省略 `(scope)`，整行最多 100 个字符。例如 `feat(cli): 支持项目级安装` 或 `docs: 更新安装说明`。支持的 11 种类型见 [校验规则](skills/commit-kit/assets/commitlint.config.cjs)。
 
 ## K7 Ablation
 
@@ -194,6 +219,11 @@ GameFX 覆盖 [Game Development Cheat Sheet](https://gamedev-cheatsheet.com/) �
 K7s-Arsenal/
 ├── skills/
 │   ├── bin/cli.mjs
+│   ├── commit-kit/
+│   │   ├── SKILL.md
+│   │   ├── agents/openai.yaml
+│   │   ├── assets/commitlint.config.cjs
+│   │   └── scripts/commit-kit.cjs
 │   ├── decision-handoff/
 │   │   └── SKILL.md
 │   ├── gamefx/
@@ -226,7 +256,7 @@ K7s-Arsenal/
 └── README.md
 ```
 
-安装时，`SKILL.md` 和 `references/` 会复制到目标 Skill 目录，`commands/*.md` 会复制到目标 `.agents/skills/` 根目录。没有额外命令的 Skill 可以省略 `commands/`。
+安装器会将 `SKILL.md` 和已有的 `references/`、`agents/`、`assets/`、`scripts/` 复制到目标 Skill 目录。可选的 `commands/*.md` 会复制到目标 `.agents/skills/` 根目录。
 
 ## 参考与许可
 
