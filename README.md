@@ -55,6 +55,7 @@ npx --yes github:wnz27/K7s-Arsenal gamefx --force
 |---|---|
 | [`commit-kit`](skills/commit-kit/SKILL.md) | 为 npm 项目配置交互式提交和提交信息校验，支持迁移旧版 commit-kit |
 | [`decision-handoff`](skills/decision-handoff/SKILL.md) | 任务需要用户决策时，通过 [Msg Tool](msg_tool/docs/DEPLOYMENT.md) MCP 提交选项并等待答复 |
+| [`distill-archive`](skills/distill-archive/SKILL.md) | 提炼当前会话的可复用经验与重复纠偏（≥2 次双写项目 `AGENTS.md`），落盘后自动归档会话 |
 | `gamefx` | 34 个游戏动效、系统机制与性能可视化命令 |
 | [`k7-ablation`](skills/k7-ablation/SKILL.md) | 用单机制消融实验精简 diff、PR 或指定范围，依据行为、失败场景与成本决定删留 |
 | [`tech-write`](skills/tech-write/README.md) | 《技术写作手册》蒸馏的 13 张能力卡：动笔定位、成稿工作流、质量自评、排版、审稿脱敏、传播、翻译、写书工程等 |
@@ -86,6 +87,40 @@ node .agents/skills/commit-kit/scripts/commit-kit.cjs init
 ### 提交
 
 确认变更并手动暂存后，运行 `npx cz`。普通提交标题格式为 `type(scope): 描述`，可省略 `(scope)`，整行最多 100 个字符。例如 `feat(cli): 支持项目级安装` 或 `docs: 更新安装说明`。支持的 11 种类型见 [校验规则](skills/commit-kit/assets/commitlint.config.cjs)。
+
+## Distill Archive
+
+[`distill-archive`](skills/distill-archive/SKILL.md) 用于在会话收尾时主动沉淀知识：从当前对话中提取可复用经验（排障、配置坑点、方案取舍、工作流），同时识别重复犯错或被用户纠正 **≥ 2 次** 的模式，自动归类写入个人经验库并按需同步到目标仓库的 `AGENTS.md`，最后归档当前会话。
+
+### 安装
+
+推荐安装到用户级目录，跨项目通用：
+
+```bash
+npx --yes github:wnz27/K7s-Arsenal distill-archive --user
+```
+
+文件会安装到 `~/.agents/skills/distill-archive/`（含 `SKILL.md`、`assets/config.example.json` 和 `scripts/archive_conversation.sh`）。如果使用 Antigravity 全局配置目录，也可将安装后的目录放入 `~/.gemini/config/skills/distill-archive/`。
+
+### 配置经验库路径
+
+Skill 按以下优先级解析经验库根目录（`<vault-root>`）：
+
+1. 本次对话指令中显式给出的路径。
+2. 环境变量 `DISTILL_ARCHIVE_VAULT`。
+3. Skill 目录下的 `config.local.json`（参考 [`assets/config.example.json`](skills/distill-archive/assets/config.example.json) 填写 `vaultPath`）。
+4. 均未配置时，首次运行会询问路径并可保存到 `config.local.json`。
+
+### 使用与机制
+
+对话结束时直接输入 `/distill-archive`，或自然语言触发（如“提取经验并归档”“沉淀这个会话”）：
+
+- **高门槛去噪与防碎片**：先扫描经验库（3 层深度），优先复用已有主题目录和同主题文档并去重；没有值得长期留存的内容时不生成空洞文档。
+- **重复踩坑 / 纠偏双写（≥ 2 次）**：
+  - 经验文档末尾统一附带 `## 反复踩坑与纠偏记录` 小节；
+  - 若属于当前 Git 仓库自身约束，自动探测目标仓库根目录（兼容多子仓工作区），将规则压缩为单行正面指令同步到 `<repo-root>/AGENTS.md` 的 `## 避坑与纠偏` 小节（无则新建，有则去重合并），并在经验文档中显式标注 `已同步至 <repo-name>/AGENTS.md`。
+- **安全与边界**：自动脱敏密钥、Token、私有地址等敏感信息；只写文件，不执行任何 `git` 修改命令；任意文件写入失败时立即中止，不执行归档。
+- **会话归档兼容**：在 Antigravity 环境下通过 [`scripts/archive_conversation.sh`](skills/distill-archive/scripts/archive_conversation.sh) 调用本地 `ConversationService/UpdateConversation` 自动归档（支持 `--check` 只读连通性检查）；在其他不支持该接口的 Agent 客户端中完成落盘后跳过自动归档并提示手动归档。
 
 ## K7 Ablation
 
@@ -226,6 +261,10 @@ K7s-Arsenal/
 │   │   └── scripts/commit-kit.cjs
 │   ├── decision-handoff/
 │   │   └── SKILL.md
+│   ├── distill-archive/
+│   │   ├── SKILL.md
+│   │   ├── assets/config.example.json
+│   │   └── scripts/archive_conversation.sh
 │   ├── gamefx/
 │   │   ├── SKILL.md
 │   │   ├── references/
